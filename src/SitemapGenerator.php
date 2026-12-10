@@ -16,7 +16,7 @@ class SitemapGenerator
      *
      * @param string|null $domain
      */
-    public function __construct(string $domain = null)
+    public function __construct(?string $domain = null)
     {
         $this->setDomain($domain);
     }
@@ -27,7 +27,7 @@ class SitemapGenerator
      * @param string|null $domain
      * @return SitemapGenerator
      */
-    public static function boot(string $domain = null): SitemapGenerator
+    public static function boot(?string $domain = null): SitemapGenerator
     {
         return new static($domain);
     }
@@ -41,7 +41,7 @@ class SitemapGenerator
      * @param string|null $change_frequency
      * @return SitemapGenerator
      */
-    public function add(string $url, $priority = 1, string $last_modified = null, string $change_frequency = 'weekly'): SitemapGenerator
+    public function add(string $url, $priority = 1, ?string $last_modified = null, string $change_frequency = 'weekly'): SitemapGenerator
     {
         $url = $this->prefixPath($url);
 
@@ -121,7 +121,7 @@ class SitemapGenerator
      * @param string $domain
      * @return SitemapGenerator
      */
-    public function setDomain(string $domain = null): SitemapGenerator
+    public function setDomain(?string $domain = null): SitemapGenerator
     {
         if ($domain) {
             $this->domain = $domain;
